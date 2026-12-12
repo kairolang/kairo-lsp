@@ -5586,6 +5586,10 @@
     "named": true
   },
   {
+    "type": "offsetof",
+    "named": false
+  },
+  {
     "type": "op",
     "named": false
   },

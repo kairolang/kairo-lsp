@@ -1,0 +1,158 @@
+========================================
+assert statement spellings, top level
+========================================
+
+eval assert sizeof(S) == 8
+eval assert sizeof(S) == 8, "size"
+assert static sizeof(S) == 8
+assert static sizeof(S) == 8, "m"
+assert sizeof(S) == 8
+assert sizeof(S) == 8, "m"
+
+----------------------------------------
+
+(source_file
+  (assert_stmt
+    (binary_expr
+      (sizeof_expr
+        (path_type
+          (path_type_segment
+            (identifier))))
+      (number)))
+  (assert_stmt
+    (binary_expr
+      (sizeof_expr
+        (path_type
+          (path_type_segment
+            (identifier))))
+      (number))
+    (string
+      (string_literal)))
+  (assert_stmt
+    (binary_expr
+      (sizeof_expr
+        (path_type
+          (path_type_segment
+            (identifier))))
+      (number)))
+  (assert_stmt
+    (binary_expr
+      (sizeof_expr
+        (path_type
+          (path_type_segment
+            (identifier))))
+      (number))
+    (string
+      (string_literal)))
+  (assert_stmt
+    (binary_expr
+      (sizeof_expr
+        (path_type
+          (path_type_segment
+            (identifier))))
+      (number)))
+  (assert_stmt
+    (binary_expr
+      (sizeof_expr
+        (path_type
+          (path_type_segment
+            (identifier))))
+      (number))
+    (string
+      (string_literal))))
+
+========================================
+assert statement spellings, in a body
+========================================
+
+fn main() {
+    eval assert sizeof(S) == 8, "size"
+    assert static a == 1
+    assert a == 1, "m"
+    eval if true { }
+    eval var x = 1
+    eval const y = 2
+}
+
+----------------------------------------
+
+(source_file
+  (function_decl
+    (identifier)
+    (parameter_list)
+    (block
+      (assert_stmt
+        (binary_expr
+          (sizeof_expr
+            (path_type
+              (path_type_segment
+                (identifier))))
+          (number))
+        (string
+          (string_literal)))
+      (assert_stmt
+        (binary_expr
+          (identifier_expr
+            (identifier))
+          (number)))
+      (assert_stmt
+        (binary_expr
+          (identifier_expr
+            (identifier))
+          (number))
+        (string
+          (string_literal)))
+      (if_stmt
+        (boolean)
+        (block))
+      (variable_decl
+        (decl_modifiers)
+        (storage_head)
+        (identifier)
+        (number))
+      (variable_decl
+        (storage_head)
+        (identifier)
+        (number)))))
+
+========================================
+offsetof forms
+========================================
+
+fn main() {
+    const a = offsetof S.g
+    const b = offsetof s.g
+    const c = offsetof p->g
+}
+
+----------------------------------------
+
+(source_file
+  (function_decl
+    (identifier)
+    (parameter_list)
+    (block
+      (variable_decl
+        (storage_head)
+        (identifier)
+        (sizeof_expr
+          (member_expr
+            (identifier_expr
+              (identifier))
+            (identifier))))
+      (variable_decl
+        (storage_head)
+        (identifier)
+        (sizeof_expr
+          (member_expr
+            (identifier_expr
+              (identifier))
+            (identifier))))
+      (variable_decl
+        (storage_head)
+        (identifier)
+        (sizeof_expr
+          (member_expr
+            (identifier_expr
+              (identifier))
+            (identifier)))))))

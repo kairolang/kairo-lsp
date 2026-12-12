@@ -675,8 +675,7 @@ module.exports = grammar({
     yield_stmt: $ => prec.right(seq('yield', optional($._expression))),
 
     assert_stmt: $ => prec.right(seq(
-      'assert',
-      optional('static'),
+      choice(seq('eval', 'assert'), seq('assert', optional('static'))),
       field('condition', $._expression),
       optional(seq(',', field('message', $._expression))),
     )),
@@ -819,7 +818,7 @@ module.exports = grammar({
     unsafe_expr: $ => prec.right(PREC.PREFIX, seq('unsafe', field('operand', $._expression))),
 
     sizeof_expr: $ => prec.right(PREC.PREFIX, seq(
-      choice('sizeof', 'alignof'),
+      choice('sizeof', 'alignof', 'offsetof'),
       choice(seq('(', choice($._type, $._expression), ')'), $._expression, $._type_only),
     )),
 

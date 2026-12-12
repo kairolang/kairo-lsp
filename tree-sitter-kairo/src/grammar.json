@@ -5133,18 +5133,41 @@
         "type": "SEQ",
         "members": [
           {
-            "type": "STRING",
-            "value": "assert"
-          },
-          {
             "type": "CHOICE",
             "members": [
               {
-                "type": "STRING",
-                "value": "static"
+                "type": "SEQ",
+                "members": [
+                  {
+                    "type": "STRING",
+                    "value": "eval"
+                  },
+                  {
+                    "type": "STRING",
+                    "value": "assert"
+                  }
+                ]
               },
               {
-                "type": "BLANK"
+                "type": "SEQ",
+                "members": [
+                  {
+                    "type": "STRING",
+                    "value": "assert"
+                  },
+                  {
+                    "type": "CHOICE",
+                    "members": [
+                      {
+                        "type": "STRING",
+                        "value": "static"
+                      },
+                      {
+                        "type": "BLANK"
+                      }
+                    ]
+                  }
+                ]
               }
             ]
           },
@@ -6632,6 +6655,10 @@
               {
                 "type": "STRING",
                 "value": "alignof"
+              },
+              {
+                "type": "STRING",
+                "value": "offsetof"
               }
             ]
           },

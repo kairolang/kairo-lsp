@@ -18,7 +18,7 @@
 ] @keyword.control
 
 [
-  "sizeof" "alignof" "typeof"
+  "sizeof" "alignof" "offsetof" "typeof"
   "and" "or" "xor" "not" "bitand" "bitor" "not_eq" "compl"
   "and_eq" "or_eq" "xor_eq"
 ] @keyword.operator

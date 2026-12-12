@@ -94,7 +94,7 @@
 ["try" "catch" "finally" "panic"] @keyword.control.exception
 ["async" "await" "spawn"] @keyword.control
 [
-  "sizeof" "alignof" "typeof" "delete"
+  "sizeof" "alignof" "offsetof" "typeof" "delete"
   "and" "or" "xor" "not" "bitand" "bitor" "not_eq" "compl"
   "and_eq" "or_eq" "xor_eq"
 ] @keyword.operator

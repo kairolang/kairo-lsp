@@ -1148,7 +1148,7 @@
                 {
                     "comment": "Other keywords",
                     "name": "keyword.other.kairo",
-                    "match": "\\b(sizeof|alignof|typeof|as|delete|unsafe)\\b"
+                    "match": "\\b(sizeof|alignof|offsetof|typeof|as|delete|unsafe)\\b"
                 },
                 {
                     "comment": "Primitive Type keywords",
