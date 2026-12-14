@@ -4,8 +4,8 @@ assert statement spellings, top level
 
 eval assert sizeof(S) == 8
 eval assert sizeof(S) == 8, "size"
-assert static sizeof(S) == 8
-assert static sizeof(S) == 8, "m"
+assert sizeof(S) == 8
+assert sizeof(S) == 8, "m"
 assert sizeof(S) == 8
 assert sizeof(S) == 8, "m"
 
@@ -67,7 +67,7 @@ assert statement spellings, in a body
 
 fn main() {
     eval assert sizeof(S) == 8, "size"
-    assert static a == 1
+    assert a == 1
     assert a == 1, "m"
     eval if true { }
     eval var x = 1

@@ -675,7 +675,7 @@ module.exports = grammar({
     yield_stmt: $ => prec.right(seq('yield', optional($._expression))),
 
     assert_stmt: $ => prec.right(seq(
-      choice(seq('eval', 'assert'), seq('assert', optional('static'))),
+      choice(seq('eval', 'assert'), 'assert'),
       field('condition', $._expression),
       optional(seq(',', field('message', $._expression))),
     )),
