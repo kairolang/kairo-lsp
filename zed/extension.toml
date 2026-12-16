@@ -12,7 +12,7 @@ repository = "https://github.com/kairolang/kairo-lsp"
 [grammars.kairo]
 repository = "https://github.com/kairolang/kairo-lsp"
 path = "tree-sitter-kairo"
-rev = "d707ed9284c10942fd176393eeff35710d000ade"
+rev = "b3ac4f754c5bc12a2a249cfa3533baeb491ab749"
 
 # kals, the Kairo language server. src/lib.rs finds it on PATH.
 [language_servers.kals]
